@@ -1,11 +1,27 @@
 # Kit CV : une base de faits, des CV générés
 
-Méthode et outils pour construire son CV depuis le terminal, avec ou sans agent IA
-(Claude Code, Codex...). Le principe : **on n'écrit pas un CV, on écrit une base de
-faits**, puis chaque CV est une sélection de cette base, adaptée à une offre précise.
+> Construis un CV adapté à chaque offre avec un agent IA (Claude Code, Codex...),
+> sans qu'il invente quoi que ce soit, et obtiens un PDF propre grâce à
+> [RenderCV](https://github.com/rendercv/rendercv).
+
+**On n'écrit pas un CV, on écrit une base de faits.** Chaque CV est ensuite une
+sélection de cette base, adaptée à une offre précise. L'agent IA t'aide à remplir la
+base, à choisir ce qui sert l'offre et à générer le PDF, mais il a des règles
+explicites : rien dans le CV qui ne figure pas dans la base.
+
+```text
+ancien CV, justificatifs ──▶ base/ (faits)  ──┐
+                                              ├──▶ rendercv/mon_cv.yaml ──▶ PDF
+offre visée (offres/) ────────────────────────┘
+```
+
+<p align="center">
+  <img src="assets/apercu_exemple.png" alt="Aperçu d'un CV généré avec le thème bandeau (personne fictive)" width="600">
+</p>
 
 Le kit vient d'un projet personnel. Il ne contient aucune donnée réelle : la personne
-du fichier d'exemple (Camille Exemple) est fictive.
+du fichier d'exemple (Camille Exemple) est fictive. Le kit et ses fichiers sont en
+français.
 
 ## Pourquoi cette méthode
 
@@ -33,13 +49,15 @@ du fichier d'exemple (Camille Exemple) est fictive.
 | `rendercv/exemple_cv.yaml` | CV d'exemple (personne fictive, en français) |
 | `rendercv/bandeau/` | Thème RenderCV : bandeau gris en en-tête, titres de section dans des barres arrondies, A4 |
 | `prompts/` | Prompts réutilisables : extraire un ancien CV, adapter à une offre, se situer sur le marché |
+| `assets/` | Aperçu du CV d'exemple, utilisé par ce README |
 | `.gitignore` | Exclut les PDF générés et les justificatifs |
 
 ## Démarrage rapide avec un agent IA
 
 ```bash
-cp -r cv-kit ~/projects/mon-cv
+git clone https://github.com/Mortagus/cv_builder_public_kit.git ~/projects/mon-cv
 cd ~/projects/mon-cv
+rm -rf .git                         # repartir d'un historique vierge (ton CV ne doit pas pointer vers ce dépôt)
 mv CLAUDE.template.md CLAUDE.md     # ou AGENTS.md pour Codex
 claude                              # ou codex
 ```
@@ -57,12 +75,13 @@ ce que fait l'agent.
 ### 1. Créer son projet
 
 ```bash
-cp -r cv-kit ~/projects/mon-cv
+git clone https://github.com/Mortagus/cv_builder_public_kit.git ~/projects/mon-cv
 cd ~/projects/mon-cv
+rm -rf .git
 mv CLAUDE.template.md CLAUDE.md     # ou AGENTS.md pour Codex
 ```
 
-Si tu versionnes avec git : **dépôt privé**. Ton CV contient tes coordonnées, et tes
+Si tu versionnes avec git (`git init`) : **dépôt privé**. Ton CV contient tes coordonnées, et tes
 justificatifs peuvent contenir des données sensibles (voir « Pièges » plus bas).
 
 ### 2. Remplir la base (`base/`)
@@ -151,3 +170,8 @@ Retours d'expérience :
   lignes de contact, augmente-la.
 - Les titres d'entrée sont « collants » : un employeur ne reste jamais seul en bas de page.
 - La date est affichée avant le lieu, dans la colonne de gauche.
+
+## Licence
+
+[MIT](LICENSE) : tu peux réutiliser, modifier et redistribuer le kit librement, en
+conservant la mention de copyright.
