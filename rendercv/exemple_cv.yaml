@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+#
+# Example CV for a FICTIONAL person. Replace everything with a selection from ../base/.
+# Render: rendercv render exemple_cv.yaml  (output in rendercv_output/)
+#
+# Text supports **bold** and *italic*. Dates: YYYY-MM, or "present" for end_date.
+# Section names (keys under "sections") are free text and appear as titles.
+
+cv:
+  name: Camille Exemple
+  headline: Développeuse backend PHP / Symfony
+  location: Namur, Belgique
+  email: camille.exemple@example.com
+  website: https://example.com
+  # Phone and links are custom connections: the "bandeau" theme ignores design.header
+  # settings, so the built-in phone field would print the national format.
+  # RenderCV refuses tel: links, hence the empty url.
+  custom_connections:
+    - fontawesome_icon: phone
+      placeholder: "+32 400 00 00 00"
+      url:
+    - fontawesome_icon: linkedin
+      placeholder: linkedin.com/in/camille-exemple
+      url: https://linkedin.com/in/camille-exemple
+    - fontawesome_icon: github
+      placeholder: github.com/camille-exemple
+      url: https://github.com/camille-exemple
+    - fontawesome_icon: language
+      placeholder: "Français (natif) – Anglais (B2) – Néerlandais (A2)"
+      url:
+
+  sections:
+    Profil:
+      - >-
+        Développeuse backend avec 4 ans d'expérience sur des applications métier en PHP et
+        Symfony, après une reconversion depuis la logistique. Habituée à travailler avec les
+        utilisateurs finaux pour comprendre leurs processus avant de coder. Actuellement en
+        formation au développement d'applications utilisant des modèles de langage (LLM).
+
+    Expérience professionnelle:
+      - company: Logistique Fictive SA
+        position: Développeuse PHP / Symfony
+        location: Liège, Belgique
+        start_date: 2022-03
+        end_date: 2026-08
+        summary: Équipe interne de quatre développeurs, au service des entrepôts et du service client (environ 80 utilisateurs).
+        highlights:
+          - "**Application de suivi des expéditions :** développement de nouvelles fonctionnalités (Symfony 6, Doctrine, Twig) et maintenance corrective, en Scrum avec un product owner."
+          - "**API REST pour les transporteurs :** conception et développement de l'API d'échange des statuts de livraison, documentée avec OpenAPI, utilisée par trois transporteurs partenaires."
+          - Écriture des tests PHPUnit des modules critiques (facturation, calcul des tarifs) et revues de code systématiques.
+          - "Stack : PHP 8, Symfony 6, Doctrine, MySQL, Docker, GitLab CI."
+
+      - company: Logistique Fictive SA
+        position: Responsable d'équipe en entrepôt
+        location: Liège, Belgique
+        start_date: 2016-09
+        end_date: 2022-02
+        highlights:
+          - Coordination d'une équipe de douze personnes ; interlocutrice de l'équipe informatique pour les besoins de l'entrepôt, ce qui a mené à la reconversion.
+
+    Formation:
+      - institution: Centre de formation fictif
+        area: Développement d'applications d'IA
+        degree: Formation
+        location: Namur, Belgique
+        start_date: 2026-10
+        end_date: 2026-12
+        highlights:
+          - Python, intégration de LLM, RAG, agents et appels d'outils, à travers des projets pratiques.
+      - institution: École de promotion sociale fictive
+        area: Bachelier en informatique de gestion
+        degree: Bachelier
+        location: Liège, Belgique
+        start_date: 2018-09
+        end_date: 2022-06
+
+    Compétences:
+      - label: Backend
+        details: PHP 8, Symfony 5 à 6, Doctrine, Twig, API REST (OpenAPI)
+      - label: Bases de données
+        details: MySQL ; notions de PostgreSQL
+      - label: Outils
+        details: Git, Docker, GitLab CI, PHPUnit, Jira
+      - label: IA et Python
+        details: Python, API de LLM, RAG (en formation)
+
+design:
+  theme: bandeau
+
+locale:
+  language: french
